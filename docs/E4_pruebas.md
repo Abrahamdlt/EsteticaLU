@@ -53,10 +53,17 @@ Además, se revisó a mano que todas las páginas se lean bien en un celular de 
 
 ## 5.4 Prueba con un usuario real
 
-*(Pendiente: la persona usa el sistema 10 minutos sin ayuda.)*
+Mi hermana usó el sistema unos 7 minutos, sin ayuda, el 10 de diciembre de 2026.
 
 | Persona | Fecha | Lo que no entendió | Mejora hecha |
 |---|---|---|---|
-|  |  | 1. |  |
-|  |  | 2. |  |
-|  |  | 3. |  |
+| Mi hermana | 10-dic-2026 | En general le pareció **intuitiva**; lo único que le resultó **confuso fue la página Semana** | Corregido y publicado (ver abajo), commit f0b8bd4 |
+
+**Qué la hacía confusa y qué se cambió en semana.php:**
+
+| Antes | Después |
+|---|---|
+| La página no explicaba para qué servía | Un recuadro al inicio explica que sirve para encontrar a qué hora cabe una cita nueva, con una leyenda de colores |
+| Citas y huecos libres se veían parecidos | Las citas ocupadas van en bloques grises con borde a la izquierda; los horarios libres, en recuadros punteados |
+| El rótulo "Libre:" no decía que se podía tocar | "Horarios libres · toca uno para agendar", y cada hueco dice "+ Agendar" |
+| Un día sin citas o lleno no decía nada claro | "Citas ocupadas: Ninguna." y "Día lleno: no quedan horarios libres." |
