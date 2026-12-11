@@ -72,9 +72,20 @@ require __DIR__ . '/partes/cabecera.php';
     <div class="barra">
         <div>
             <h1 class="titulo">Semana</h1>
-            <p class="subtitulo">Del <?= e($rango) ?> · huecos libres de <?= HORA_APERTURA ?> a <?= HORA_CIERRE ?></p>
+            <p class="subtitulo">Del <?= e($rango) ?></p>
         </div>
     </div>
+
+    <!-- Mejora de la prueba con usuario (Fase 5): la página no explicaba qué era cada cosa -->
+    <section class="tarjeta semana__ayuda" aria-label="Cómo leer la semana">
+        <p>Aquí ves la semana completa para encontrar <strong>a qué hora cabe una cita nueva</strong>
+           (por ejemplo, cuando alguien llama por teléfono).</p>
+        <ul class="semana__leyenda">
+            <li><span class="muestra muestra--cita" aria-hidden="true"></span> <span><strong>Cita ocupada</strong>: ya hay alguien a esa hora.</span></li>
+            <li><span class="muestra muestra--libre" aria-hidden="true"></span> <span><strong>Horario libre</strong>: tócalo para agendar a esa hora.</span></li>
+        </ul>
+        <p class="campo__ayuda">Se muestran los horarios libres de <?= HORA_APERTURA ?> a <?= HORA_CIERRE ?> de al menos <?= HUECO_MINIMO ?> minutos. Toca el nombre del día para ver su agenda.</p>
+    </section>
 
     <nav class="agenda-nav" aria-label="Cambiar de semana">
         <a class="boton boton--secundario boton--chico" href="semana.php?fecha=<?= e($anterior) ?>">← Semana anterior</a>
@@ -96,6 +107,7 @@ require __DIR__ . '/partes/cabecera.php';
                     <?php if ($dia['fecha'] === $hoy): ?><span class="insignia">Hoy</span><?php endif; ?>
                 </h2>
 
+                <p class="dia__subtitulo">Citas ocupadas</p>
                 <?php if ($dia['citas']): ?>
                     <ul class="dia__lista">
                         <?php foreach ($dia['citas'] as $c): ?>
@@ -105,25 +117,29 @@ require __DIR__ . '/partes/cabecera.php';
                             </li>
                         <?php endforeach; ?>
                     </ul>
+                <?php else: ?>
+                    <p class="dia__nota">Ninguna.</p>
                 <?php endif; ?>
 
                 <?php if ($dia['pasado']): ?>
-                    <p class="dia__nota">Día pasado.</p>
-                <?php elseif ($dia['huecos']): ?>
-                    <p class="dia__subtitulo">Libre:</p>
-                    <ul class="dia__huecos">
-                        <?php foreach ($dia['huecos'] as $h): ?>
-                            <li>
-                                <a class="hueco" href="cita_form.php?fecha=<?= e($dia['fecha']) ?>&amp;hora=<?= e($h['inicio']) ?>">
-                                    <?= e($h['inicio']) ?>–<?= e($h['fin']) ?>
-                                    <span class="hueco__duracion"><?= e(duracion($h['minutos'])) ?></span>
-                                    <span class="visualmente-oculto">, agendar a las <?= e($h['inicio']) ?></span>
-                                </a>
-                            </li>
-                        <?php endforeach; ?>
-                    </ul>
+                    <p class="dia__nota">Este día ya pasó: no se puede agendar.</p>
                 <?php else: ?>
-                    <p class="dia__nota">Sin huecos libres.</p>
+                    <p class="dia__subtitulo">Horarios libres <span class="dia__pista">· toca uno para agendar</span></p>
+                    <?php if ($dia['huecos']): ?>
+                        <ul class="dia__huecos">
+                            <?php foreach ($dia['huecos'] as $h): ?>
+                                <li>
+                                    <a class="hueco" href="cita_form.php?fecha=<?= e($dia['fecha']) ?>&amp;hora=<?= e($h['inicio']) ?>">
+                                        <span><?= e($h['inicio']) ?>–<?= e($h['fin']) ?> <span class="hueco__duracion">(<?= e(duracion($h['minutos'])) ?>)</span></span>
+                                        <span class="hueco__accion" aria-hidden="true">+ Agendar</span>
+                                        <span class="visualmente-oculto">, agendar una cita a las <?= e($h['inicio']) ?></span>
+                                    </a>
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+                    <?php else: ?>
+                        <p class="dia__nota">Día lleno: no quedan horarios libres.</p>
+                    <?php endif; ?>
                 <?php endif; ?>
             </section>
         <?php endforeach; ?>

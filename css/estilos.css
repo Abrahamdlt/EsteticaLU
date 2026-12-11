@@ -429,7 +429,25 @@ textarea.campo__control { min-height: 0; resize: vertical; }
 .dia__titulo a:hover { text-decoration: underline; }
 .dia__numero { color: var(--texto-suave); font-weight: 500; }
 .dia__lista, .dia__huecos { list-style: none; margin: 0 0 .5rem; padding: 0; display: grid; gap: .35rem; }
-.dia__cita { font-size: .875rem; overflow-wrap: anywhere; }
+.dia__cita {
+    font-size: .875rem;
+    overflow-wrap: anywhere;
+    padding: .35rem .6rem;
+    border-left: 4px solid var(--texto-suave);
+    border-radius: 0 var(--radio) var(--radio) 0;
+    background: #EFEAF1;
+}
+.dia__pista { font-weight: 400; }
+.hueco__accion { font-weight: 600; white-space: nowrap; }
+
+/* Explicación de la semana (mejora de la prueba con usuario) */
+.semana__ayuda { padding: 1rem 1.25rem; }
+.semana__ayuda p { margin-bottom: .5rem; }
+.semana__leyenda { list-style: none; margin: 0 0 .5rem; padding: 0; display: grid; gap: .35rem; }
+.semana__leyenda li { display: flex; align-items: center; gap: .5rem; }
+.muestra { display: inline-block; flex: 0 0 auto; width: 1.6rem; height: 1rem; border-radius: 4px; }
+.muestra--cita  { background: #EFEAF1; border-left: 4px solid var(--texto-suave); }
+.muestra--libre { border: 1.5px dashed var(--acento); }
 .dia__hora { display: block; font-weight: 600; font-variant-numeric: tabular-nums; }
 .dia__subtitulo, .dia__nota { color: var(--texto-suave); font-size: .85rem; margin: .25rem 0; }
 .hueco {
