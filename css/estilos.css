@@ -257,6 +257,110 @@ a.menu__enlace--activo:hover {
 .campo__control:hover { border-color: var(--texto-suave); }
 .campo__error { color: var(--error); font-size: .875rem; margin: 0; }
 
+.campo__control[aria-invalid="true"] { border-color: var(--error); }
+textarea.campo__control { min-height: 0; resize: vertical; }
+.campo__opcional { color: var(--texto-suave); font-weight: 400; }
+.campo__ayuda { color: var(--texto-suave); font-size: .875rem; margin: 0; }
+.campo__ayuda:empty { display: none; }
+
+/* ---------- Iteración 1: listas, formularios y agenda ---------- */
+
+/* Título de la página con su botón principal */
+.barra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.boton--chico { min-height: 36px; padding: .4rem .8rem; font-size: .875rem; }
+.en-linea { display: inline; margin: 0; }
+
+/* Formularios */
+.formulario { max-width: 40rem; }
+.campos-dobles { display: grid; gap: 0 1rem; }
+.formulario__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: .5rem;
+}
+
+/* Listas de servicios, clientes y citas */
+.lista-filas {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: .75rem;
+}
+.fila {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: .75rem 1rem;
+    margin: 0;
+    padding: 1rem 1.25rem;
+}
+.fila__principal { flex: 1 1 14rem; min-width: 0; }
+.fila__titulo {
+    font-family: var(--fuente-texto);
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin: 0 0 .15rem;
+    overflow-wrap: anywhere;
+}
+.fila__meta { color: var(--texto-suave); font-size: .9rem; margin: 0 0 .35rem; }
+.fila__nota { font-size: .9rem; margin: 0 0 .35rem; overflow-wrap: anywhere; }
+.fila__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    flex: 1 1 100%;
+}
+.fila--inactiva .fila__titulo,
+.fila--cancelada .fila__titulo { color: var(--texto-suave); }
+
+/* Cuadro con la hora de la cita */
+.fila__hora {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 4.25rem;
+    padding: .4rem .5rem;
+    border-radius: var(--radio);
+    background: var(--lavanda);
+    line-height: 1.2;
+}
+.fila__inicio { font-weight: 600; font-size: 1.05rem; }
+.fila__fin    { color: var(--texto-suave); font-size: .8rem; }
+.fila--cancelada .fila__hora { background: #EFEAF1; }
+
+.vacio { text-align: center; color: var(--texto-suave); }
+.vacio p { margin-bottom: .75rem; }
+.confirmacion { max-width: 40rem; }
+
+/* Navegación entre días */
+.agenda-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    margin-bottom: 1.25rem;
+}
+.agenda-nav__fecha { display: flex; gap: .4rem; align-items: center; }
+.agenda-nav__fecha .campo__control { min-height: 36px; padding: .3rem .6rem; }
+.resumen-dia { color: var(--texto-suave); margin-bottom: .75rem; }
+
+@media (min-width: 640px) {
+    .campos-dobles { grid-template-columns: 1fr 1fr; }
+    .fila { flex-wrap: nowrap; align-items: center; }
+    .fila__acciones { flex: 0 0 auto; justify-content: flex-end; max-width: 50%; }
+}
+
 /* ---------- Pie ---------- */
 .pie {
     border-top: 1px solid var(--borde);
