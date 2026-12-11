@@ -16,6 +16,7 @@ $menu = [
     'resumen.php'   => 'Resumen',
 ];
 $activa = $activa ?? '';
+$conSesion = isset($_SESSION['uid']);   // en login y registro no hay menú
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -35,6 +36,7 @@ $activa = $activa ?? '';
         <a class="logo" href="index.php" aria-label="Estética LU, inicio">
             <span class="logo__texto">estética</span><span class="logo__punto">·</span><span class="logo__marca">LU</span>
         </a>
+        <?php if ($conSesion): ?>
         <nav class="menu" aria-label="Principal">
             <ul class="menu__lista">
                 <?php foreach ($menu as $archivo => $texto): ?>
@@ -47,8 +49,16 @@ $activa = $activa ?? '';
                         <?php endif; ?>
                     </li>
                 <?php endforeach; ?>
+                <li>
+                    <form class="en-linea" method="post" action="salir.php">
+                        <button class="menu__enlace menu__salir" type="submit">
+                            Salir<span class="visualmente-oculto"> (<?= e($_SESSION['nombre'] ?? '') ?>)</span>
+                        </button>
+                    </form>
+                </li>
             </ul>
         </nav>
+        <?php endif; ?>
     </div>
 </header>
 <main id="contenido" class="contenedor">

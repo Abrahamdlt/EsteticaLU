@@ -162,6 +162,19 @@ a.menu__enlace--activo:hover {
     color: var(--texto-suave);
     cursor: default;
 }
+.menu__salir {
+    border: 0;
+    background: none;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+}
+.menu__salir:hover { background: var(--lavanda); }
+
+/* Login y registro */
+.acceso { max-width: 28rem; margin: 0 auto; }
+.acceso .formulario { margin-top: 1.25rem; }
+.acceso__cambio { margin: 1rem 0 0; color: var(--texto-suave); }
 
 /* ---------- Contenido ---------- */
 .contenedor {
