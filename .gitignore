@@ -1,6 +1,9 @@
 # Datos de acceso a la base: NUNCA se suben (usa conexion.ejemplo.php como plantilla)
 conexion.php
 
+# Notas locales (por ejemplo, contraseñas de las cuentas de prueba)
+*.local.txt
+
 # Archivos del sistema y del editor
 .DS_Store
 Thumbs.db
