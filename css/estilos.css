@@ -256,7 +256,7 @@ a.menu__enlace--activo:hover {
 .boton--peligro:hover { background: #8F1C13; color: #fff; }
 
 /* Formularios (se usan desde la iteración 1) */
-.campo { display: grid; gap: .35rem; margin-bottom: 1rem; }
+.campo { display: grid; gap: .35rem; margin-bottom: 1rem; align-content: start; }   /* start: si el campo vecino tiene error, este no se estira */
 .campo__etiqueta { font-weight: 600; }
 .campo__control {
     min-height: 44px;
