@@ -32,6 +32,57 @@ function buscar_empalme(mysqli $conexion, int $usuarioId, string $fecha, string 
     return $choque ?: null;
 }
 
+// ---------- Reto: huecos libres (semana.php) ----------
+
+const HORA_APERTURA = '10:00';
+const HORA_CIERRE   = '20:00';
+const HUECO_MINIMO  = 30;      // minutos: un hueco más corto no sirve para ningún servicio
+
+// '10:30' o '10:30:00' → 630 (minutos desde medianoche)
+function a_minutos(string $hora): int
+{
+    [$h, $m] = explode(':', $hora);
+    return (int) $h * 60 + (int) $m;
+}
+
+// 630 → '10:30'
+function a_hora(int $minutos): string
+{
+    return sprintf('%02d:%02d', intdiv($minutos, 60), $minutos % 60);
+}
+
+// Huecos libres de un día entre la apertura y el cierre.
+// $citas = las citas NO canceladas del día, ordenadas por hora_inicio.
+// Se recorre el día con un "cursor": cada cita que empieza después del cursor deja un hueco antes;
+// luego el cursor salta al final de esa cita. Lo que queda hasta el cierre es el último hueco.
+// Devuelve [['inicio' => '10:00', 'fin' => '11:30', 'minutos' => 90], ...]
+function huecos_libres(array $citas): array
+{
+    $huecos = [];
+    $cursor = a_minutos(HORA_APERTURA);
+    $cierre = a_minutos(HORA_CIERRE);
+
+    foreach ($citas as $c) {
+        $inicio = max(a_minutos($c['hora_inicio']), a_minutos(HORA_APERTURA));
+        $fin    = a_minutos($c['hora_fin']);
+        if ($inicio > $cursor) {
+            $huecos[] = [$cursor, min($inicio, $cierre)];
+        }
+        $cursor = max($cursor, $fin);
+    }
+    if ($cursor < $cierre) {
+        $huecos[] = [$cursor, $cierre];
+    }
+
+    $resultado = [];
+    foreach ($huecos as [$i, $f]) {
+        if ($f - $i >= HUECO_MINIMO) {
+            $resultado[] = ['inicio' => a_hora($i), 'fin' => a_hora($f), 'minutos' => $f - $i];
+        }
+    }
+    return $resultado;
+}
+
 // Texto del error de empalme: "Se empalma con la cita de Ana (Corte dama) de 10:00 a 10:45."
 function mensaje_empalme(array $choque): string
 {

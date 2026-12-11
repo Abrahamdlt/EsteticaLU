@@ -9,6 +9,7 @@ require_once __DIR__ . '/ayudas.php';
 // así el menú crece solo, iteración por iteración, sin enlaces rotos.
 $menu = [
     'index.php'     => 'Agenda',
+    'semana.php'    => 'Semana',
     'citas.php'     => 'Citas',
     'explorar.php'  => 'Explorar',
     'clientes.php'  => 'Clientes',
