@@ -1,0 +1,8 @@
+# Datos de acceso a la base: NUNCA se suben (usa conexion.ejemplo.php como plantilla)
+conexion.php
+
+# Archivos del sistema y del editor
+.DS_Store
+Thumbs.db
+.vscode/
+~$*.docx

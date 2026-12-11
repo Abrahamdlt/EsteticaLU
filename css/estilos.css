@@ -1,0 +1,294 @@
+/* =========================================
+   Estética LU · estilos
+   Guía de estilo (E1 · 2.6): el morado solo en lo accionable
+   (botones primarios, enlace activo, foco). Contraste mínimo AA.
+   ========================================= */
+
+/* ---------- Tokens ---------- */
+:root {
+    --acento:          #7F2DA4;  /* Morado LU: blanco encima 7.5:1 */
+    --acento-oscuro:   #64207F;  /* al pasar el mouse */
+    --lavanda:         #F3E8F8;  /* selección e insignias suaves */
+    --fondo:           #FBF8FC;
+    --superficie:      #FFFFFF;
+    --texto:           #2B2230;  /* 14.5:1 sobre el fondo */
+    --texto-suave:     #6B5F72;  /* 5.7:1 sobre el fondo */
+    --borde:           #E5DCEA;
+    --exito:           #1E7B4F;
+    --exito-fondo:     #E8F5EE;
+    --error:           #B42318;
+    --error-fondo:     #FDECEA;
+    --aviso:           #8A5A00;
+    --aviso-fondo:     #FDF4E3;
+
+    --fuente-titulos:  "Playfair Display", Georgia, "Times New Roman", serif;
+    --fuente-texto:    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+    --radio:           10px;
+    --radio-tarjeta:   14px;
+    --sombra:          0 2px 8px rgba(43, 34, 48, .06);
+    --ancho:           70rem;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: var(--fuente-texto);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: var(--fuente-titulos);
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0 0 .5rem;
+}
+h1 { font-size: 2rem; }
+h2 { font-size: 1.5rem; font-weight: 600; }
+h3 { font-size: 1.2rem; font-weight: 600; }
+
+p { margin: 0 0 1rem; }
+
+a { color: var(--acento); }
+a:hover { color: var(--acento-oscuro); }
+
+code {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: .9em;
+    background: var(--lavanda);
+    padding: .1em .35em;
+    border-radius: 4px;
+}
+
+::selection { background: var(--lavanda); color: var(--texto); }
+
+/* Foco visible en todo lo que se puede enfocar */
+:focus-visible {
+    outline: 3px solid var(--acento);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* Texto solo para lectores de pantalla */
+.visualmente-oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Enlace para saltar el menú con el teclado */
+.saltar {
+    position: absolute;
+    left: 1rem;
+    top: -3rem;
+    z-index: 10;
+    padding: .5rem 1rem;
+    background: var(--acento);
+    color: #fff;
+    border-radius: var(--radio);
+    text-decoration: none;
+    font-weight: 600;
+}
+.saltar:focus { top: 1rem; color: #fff; }
+
+/* ---------- Cabecera y menú ---------- */
+.cabecera {
+    background: var(--superficie);
+    border-bottom: 1px solid var(--borde);
+}
+.cabecera__interior {
+    max-width: var(--ancho);
+    margin: 0 auto;
+    padding: .75rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+}
+
+.logo {
+    align-self: flex-start;
+    text-decoration: none;
+    color: var(--texto);
+    font-size: 1.5rem;
+    line-height: 1;
+    white-space: nowrap;
+}
+.logo:hover { color: var(--texto); }
+.logo__texto  { font-family: var(--fuente-texto); font-weight: 500; letter-spacing: .01em; }
+.logo__punto,
+.logo__marca  { font-family: var(--fuente-titulos); font-weight: 700; color: var(--acento); }
+.logo__punto  { margin: 0 .08em; }
+
+.menu__lista {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 .25rem;
+    display: flex;
+    flex-wrap: wrap;               /* en celular el menú baja a otra línea en vez de salirse */
+    gap: .25rem;
+}
+.menu__enlace {
+    display: inline-block;
+    padding: .5rem .75rem;
+    border-radius: var(--radio);
+    color: var(--texto);
+    text-decoration: none;
+    font-weight: 500;
+    white-space: nowrap;
+}
+a.menu__enlace:hover { background: var(--lavanda); color: var(--texto); }
+.menu__enlace--activo,
+a.menu__enlace--activo:hover {
+    background: var(--acento);
+    color: #fff;
+}
+.menu__enlace--pronto {
+    color: var(--texto-suave);
+    cursor: default;
+}
+
+/* ---------- Contenido ---------- */
+.contenedor {
+    flex: 1;
+    width: 100%;
+    max-width: var(--ancho);
+    margin: 0 auto;
+    padding: 1.5rem 1rem 2.5rem;
+}
+
+.bienvenida { margin-bottom: 1.5rem; }
+.titulo     { margin-bottom: .25rem; }
+.subtitulo  { color: var(--texto-suave); margin: 0; }
+
+/* Tarjeta */
+.tarjeta {
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-tarjeta);
+    box-shadow: var(--sombra);
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+}
+.tarjeta__titulo { margin-bottom: 1rem; }
+
+/* Mensajes de éxito, error y aviso */
+.mensaje {
+    padding: .75rem 1rem;
+    border-left: 4px solid currentColor;
+    border-radius: 0 var(--radio) var(--radio) 0;
+}
+.mensaje--exito { color: var(--exito); background: var(--exito-fondo); }
+.mensaje--error { color: var(--error); background: var(--error-fondo); }
+.mensaje--aviso { color: var(--aviso); background: var(--aviso-fondo); }
+.mensaje code   { background: rgba(255, 255, 255, .7); }
+
+/* Insignias (tablas de la base, estados de las citas) */
+.lista-tablas {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+.insignia {
+    display: inline-block;
+    padding: .2rem .7rem;
+    border-radius: 999px;
+    background: var(--lavanda);
+    color: var(--texto);
+    font-size: .875rem;
+    font-weight: 500;
+}
+.insignia--pendiente { background: var(--aviso-fondo); color: var(--aviso); }
+.insignia--atendida  { background: var(--exito-fondo); color: var(--exito); }
+.insignia--cancelada { background: #EFEAF1; color: var(--texto-suave); text-decoration: line-through; }
+
+/* Botones */
+.boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    min-height: 44px;
+    padding: .7rem 1.2rem;
+    border: 1.5px solid transparent;
+    border-radius: var(--radio);
+    font: 600 1rem/1.2 var(--fuente-texto);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .15s ease, color .15s ease;
+}
+.boton--primario   { background: var(--acento); color: #fff; }
+.boton--primario:hover { background: var(--acento-oscuro); color: #fff; }
+.boton--secundario { background: transparent; color: var(--acento); border-color: var(--acento); }
+.boton--secundario:hover { background: var(--lavanda); color: var(--acento-oscuro); }
+.boton--peligro    { background: var(--error); color: #fff; }
+.boton--peligro:hover { background: #8F1C13; color: #fff; }
+
+/* Formularios (se usan desde la iteración 1) */
+.campo { display: grid; gap: .35rem; margin-bottom: 1rem; }
+.campo__etiqueta { font-weight: 600; }
+.campo__control {
+    min-height: 44px;
+    padding: .6rem .75rem;
+    border: 1.5px solid var(--borde);
+    border-radius: var(--radio);
+    background: var(--superficie);
+    color: var(--texto);
+    font: inherit;
+}
+.campo__control:hover { border-color: var(--texto-suave); }
+.campo__error { color: var(--error); font-size: .875rem; margin: 0; }
+
+/* ---------- Pie ---------- */
+.pie {
+    border-top: 1px solid var(--borde);
+    background: var(--superficie);
+    color: var(--texto-suave);
+    text-align: center;
+    padding: 1.25rem 1rem;
+    font-size: .875rem;
+}
+.pie p { margin: 0; }
+.pie__nota { margin-top: .25rem; }
+
+/* ---------- Escritorio ---------- */
+@media (min-width: 768px) {
+    .cabecera__interior {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem 1.5rem;
+    }
+    .logo { align-self: center; }
+    .menu__lista { padding-bottom: 0; }
+    .contenedor { padding: 2.5rem 1.5rem 3rem; }
+    h1 { font-size: 2.5rem; }
+}
+
+/* ---------- Menos movimiento ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
