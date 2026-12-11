@@ -85,9 +85,3 @@ CREATE TABLE citas (
         REFERENCES servicios (id) ON DELETE RESTRICT,       -- no se borra un servicio ya agendado
     CONSTRAINT ck_citas_horas CHECK (hora_fin > hora_inicio)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- Iteración 1 (TEMPORAL): todavía no hay registro ni login, así que todo se guarda en la cuenta 1.
--- La contraseña '!' no es un hash válido: nadie puede iniciar sesión con esta cuenta.
--- En la iteración 2 se quita y cada persona usa su propia cuenta.
-INSERT INTO usuarios (id, nombre, correo, contrasena)
-VALUES (1, 'Cuenta temporal', 'temporal@esteticalu.test', '!');

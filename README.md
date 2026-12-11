@@ -4,8 +4,7 @@ Sistema web para **Estética LU**, una estética unisex: el personal registra su
 
 Proyecto integrador del extraordinario de **Desarrollo de Aplicaciones Web** · Proyecto 04 · Citas (Intermedio).
 
-> Estado: **Fase 4 · iteración 1 (CRUD)**: servicios, clientes y citas con revisión de empalmes, estados y agenda del día.
-> Mientras no exista el login (iteración 2) todo se guarda en una cuenta temporal (la 1, que crea `db.sql`).
+> Estado: **Fase 4 · iteración 2 (usuarios)**: cuentas con registro, login y cierre de sesión; cada cuenta ve y modifica solo sus servicios, clientes y citas.
 
 ## Tecnologías
 
@@ -34,6 +33,9 @@ PHP 8 sin frameworks · MySQL con mysqli y consultas preparadas · HTML, CSS y J
 
 | Archivo / carpeta | Qué es |
 |---|---|
+| `registro.php` | Crear cuenta: contraseña con `password_hash`, correo único (H1) |
+| `login.php` | Iniciar sesión con `password_verify` y `session_regenerate_id` (H1) |
+| `salir.php` | Cerrar sesión (solo POST) (H1) |
 | `index.php` | Agenda del día: citas ordenadas por hora, cambiar de día, marcar atendida o cancelada (H8) |
 | `citas.php` | Todas las citas (H6) |
 | `cita_form.php` | Agendar o editar una cita: calcula la hora de fin y rechaza empalmes (H5, H6) |
@@ -43,7 +45,8 @@ PHP 8 sin frameworks · MySQL con mysqli y consultas preparadas · HTML, CSS y J
 | `clientes.php`, `cliente_form.php`, `cliente_borrar.php` | CRUD de clientes; uno con citas no se borra (H4) |
 | `db.sql` | Crea las 4 tablas desde cero: usuarios, servicios, clientes, citas |
 | `conexion.ejemplo.php` | Plantilla de `conexion.php` (sin datos reales) |
-| `partes/sesion.php` | Primera línea de cada página privada (en la iteración 2 será la guardia del login) |
+| `partes/arranque.php` | Zona horaria y sesión con cookie segura (todas las páginas) |
+| `partes/sesion.php` | Guardia: primera línea de cada página privada; sin sesión → `login.php`; da `$usuarioId` (H1, H12) |
 | `partes/citas.php` | La regla de empalmes: `buscar_empalme()` |
 | `partes/validacion.php` | Lectura y validación de campos en el servidor |
 | `partes/ayudas.php` | `e()` para escapar la salida, avisos, redirecciones y formatos (fechas, horas, dinero) |
