@@ -368,6 +368,99 @@ textarea.campo__control { min-height: 0; resize: vertical; }
 .agenda-nav__fecha .campo__control { min-height: 36px; padding: .3rem .6rem; }
 .resumen-dia { color: var(--texto-suave); margin-bottom: .75rem; }
 
+/* ---------- Iteración 3: búsqueda, resumen y semana ---------- */
+
+/* Buscador */
+.buscador {
+    display: grid;
+    gap: 0 1rem;
+    align-items: end;
+    margin-bottom: 1.25rem;
+    padding: 1rem 1.25rem;
+}
+.buscador .campo { margin-bottom: .75rem; }
+.buscador__acciones { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .75rem; }
+
+/* Cifras del resumen */
+.cifras {
+    list-style: none;
+    margin: 0 0 1.25rem;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+}
+.cifra { margin: 0; padding: 1rem; display: flex; flex-direction: column; gap: .15rem; }
+.cifra__valor { font-family: var(--fuente-titulos); font-size: 1.6rem; font-weight: 700; line-height: 1.1; }
+.cifra__texto { color: var(--texto-suave); font-size: .875rem; }
+
+/* Tabla */
+.tabla-envoltura { overflow-x: auto; }
+.tabla { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.tabla th, .tabla td { padding: .6rem .5rem; border-bottom: 1px solid var(--borde); text-align: left; }
+.tabla thead th { color: var(--texto-suave); font-weight: 600; font-size: .85rem; }
+.tabla tbody th { font-weight: 500; }
+.tabla tfoot th, .tabla tfoot td { font-weight: 700; border-bottom: 0; }
+.tabla .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tabla__barra { width: 30%; min-width: 4rem; }
+.tabla__barra span {
+    display: block;
+    height: .6rem;
+    border-radius: 999px;
+    background: var(--texto-suave);
+    opacity: .45;
+}
+
+/* Semana */
+.semana { display: grid; gap: .75rem; }
+.dia { margin: 0; padding: 1rem; }
+.dia--hoy { border-color: var(--texto-suave); }
+.dia--pasado { opacity: .75; }
+.dia__titulo {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-family: var(--fuente-texto);
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: .5rem;
+}
+.dia__titulo a { color: var(--texto); text-decoration: none; }
+.dia__titulo a:hover { text-decoration: underline; }
+.dia__numero { color: var(--texto-suave); font-weight: 500; }
+.dia__lista, .dia__huecos { list-style: none; margin: 0 0 .5rem; padding: 0; display: grid; gap: .35rem; }
+.dia__cita { font-size: .875rem; overflow-wrap: anywhere; }
+.dia__hora { display: block; font-weight: 600; font-variant-numeric: tabular-nums; }
+.dia__subtitulo, .dia__nota { color: var(--texto-suave); font-size: .85rem; margin: .25rem 0; }
+.hueco {
+    display: flex;
+    justify-content: space-between;
+    gap: .5rem;
+    padding: .35rem .6rem;
+    border: 1.5px dashed var(--acento);
+    border-radius: var(--radio);
+    color: var(--acento);
+    font-size: .875rem;
+    font-weight: 600;
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+}
+.hueco:hover { background: var(--lavanda); color: var(--acento-oscuro); }
+.hueco__duracion { font-weight: 400; }
+
+@media (min-width: 640px) {
+    .buscador { grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); }
+    .buscador .buscador__acciones { grid-column: 1 / -1; }
+    .buscador--en-vivo { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+    .buscador--simple { grid-template-columns: minmax(0, 1fr) auto; }
+    .buscador--simple .buscador__acciones { grid-column: auto; }
+    .cifras { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .semana { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+    .semana { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
 @media (min-width: 640px) {
     .campos-dobles { grid-template-columns: 1fr 1fr; }
     .fila { flex-wrap: nowrap; align-items: center; }
